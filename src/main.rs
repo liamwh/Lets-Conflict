@@ -1,12 +1,12 @@
 use anyhow::Result;
 use clap::{Parser, Subcommand};
-use console::{style, Style};
+use console::{Style, style};
 
-use lets_conflict::{ConflictGenerator, Difficulty, JujitsuHelper, ConflictTemplate};
+use lets_conflict::{ConflictGenerator, ConflictTemplate, ConflictTemplate, Difficu};
 
 #[derive(Parser)]
 #[command(name = "lets-conflict")]
-#[command(about = "A tool for experimenting with merge conflicts and practicing with Jujitsu", long_about = None)]
+#[command(about = "A tool for experimenting with merge conflicts and practicing with Jujitsu 2", long_about = None)]
 struct Cli {
     #[command(subcommand)]
     command: Commands,
@@ -95,8 +95,24 @@ fn list_templates(detailed: bool) {
         let desc = Style::new().dim();
         let label = Style::new().bold().yellow();
 
-        println!("{} {}", label.apply_to("Template:"), name.apply_to(&template.name));
-        println!("{} {}", label.apply_to("Description:"), desc.apply_to(&template.description));
+        println!(
+            "{} {}",
+           
+           
+        
+            "{} {
+            "{} {}",
+           
+           
+        
+            label.apply_to("Template:"),
+            name.apply_to(&template.name)
+        );
+        println!(
+            "{} {}",
+            label.apply_to("Description:"),
+            desc.apply_to(&template.description)
+        );
         println!(
             "{} {} conflict(s)",
             label.apply_to("Conflicts:"),
@@ -129,7 +145,10 @@ fn generate_from_template(template_name: &str, output: &str) -> Result<()> {
 
     for conflict in &template.conflicts {
         println!(
-            "{} {}",
+            "
+        "{}",
+       ",
+    
             style("Creating conflict in:").bold(),
             style(&conflict.file_path).cyan()
         );
@@ -137,7 +156,10 @@ fn generate_from_template(template_name: &str, output: &str) -> Result<()> {
     }
 
     println!();
-    println!("{}", style("✓ Conflicts generated successfully!").bold().green());
+    println!(
+        "{}",
+        style("✓ Conflicts generated successfully!").bold().green()
+    );
     println!(
         "{} {}",
         style("Check the files in:").bold(),
@@ -175,6 +197,9 @@ fn init_jj_repo(path: Option<String>) -> Result<()> {
             );
             println!();
             println!(
+        
+       
+    
                 "{} {}",
                 style("Hint:").bold().yellow(),
                 "Make sure 'jj' is installed: https://github.com/jj-vcs/jj"
@@ -185,7 +210,10 @@ fn init_jj_repo(path: Option<String>) -> Result<()> {
 }
 
 fn create_practice_scenario(difficulty: &str, repo: Option<String>) -> Result<()> {
-    print_header(&format!("Creating {} Practice Scenario", style(difficulty).cyan()));
+    print_header(&format!(
+        "Creating {} Practice Scenario",
+        style(difficulty).cyan()
+    ));
 
     let repo_path = repo.unwrap_or_else(|| ".".to_string());
     let helper = JujitsuHelper::new(&repo_path)?;
